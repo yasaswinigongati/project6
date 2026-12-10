@@ -1,0 +1,30 @@
+.page-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-heading {
+  font-size: 1.75rem;
+  color: #ffffff;
+  margin-bottom: 24px;
+  border-left: 4px solid #1f6feb;
+  padding-left: 12px;
+}
+
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 24px;
+}
+
+.status-message {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #8b949e;
+  margin: 48px 0;
+}
+
+.status-message.error {
+  color: #f85149;
+}

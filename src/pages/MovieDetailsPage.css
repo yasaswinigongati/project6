@@ -1,0 +1,142 @@
+.details-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.movie-details-banner {
+  background-color: #161b22;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #30363d;
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 40px;
+}
+
+.movie-details-content {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.details-poster {
+  width: 260px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.details-info {
+  color: #f0f6fc;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.details-title {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.details-rating {
+  font-size: 1.1rem;
+  color: #8b949e;
+  margin: 0;
+}
+
+.details-rating span {
+  color: #e3b341;
+  font-weight: 700;
+}
+
+.details-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.runtime-badge {
+  background-color: #21262d;
+  border: 1px solid #30363d;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.genres-text {
+  color: #58a6ff;
+  font-size: 0.95rem;
+}
+
+.release-date {
+  color: #c9d1d9;
+  margin: 0;
+}
+
+.overview-block h3 {
+  margin: 8px 0 6px;
+  font-size: 1.25rem;
+}
+
+.overview-block p {
+  color: #c9d1d9;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.section-heading {
+  font-size: 1.5rem;
+  color: #ffffff;
+  margin-bottom: 20px;
+  border-left: 4px solid #1f6feb;
+  padding-left: 12px;
+}
+
+.cast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 20px;
+}
+
+.cast-card {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cast-image {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background-color: #0d1117;
+}
+
+.cast-info {
+  padding: 12px;
+}
+
+.cast-original-name {
+  font-size: 0.95rem;
+  color: #f0f6fc;
+  margin: 0 0 6px;
+}
+
+.cast-character {
+  font-size: 0.85rem;
+  color: #8b949e;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .movie-details-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .details-poster {
+    width: 210px;
+  }
+}

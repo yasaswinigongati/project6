@@ -1,15 +1,138 @@
 * {
   box-sizing: border-box;
-}
-
-body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-    sans-serif;
-  background-color: #0d1117;
-  color: #f0f6fc;
+  padding: 0;
+  font-family: 'Roboto', sans-serif;
 }
 
-.app {
+.app-container {
+  background-color: #121212;
+  color: #ffffff;
   min-height: 100vh;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+  background-color: #1f1f1f;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 24px;
+  color: #e50914;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-item {
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #cccccc;
+}
+
+.nav-item.active {
+  color: #ffffff;
+  border-bottom: 2px solid #e50914;
+  padding-bottom: 4px;
+}
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+}
+
+.search-input {
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: none;
+  outline: none;
+}
+
+.search-btn {
+  padding: 8px 16px;
+  background-color: #e50914;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.main-content {
+  padding: 32px;
+}
+
+.movies-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.movie-card {
+  background-color: #1e1e1e;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.movie-poster {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.movie-title {
+  font-size: 16px;
+  margin: 12px 0 6px;
+}
+
+.movie-rating {
+  font-size: 14px;
+  color: #f5c518;
+  margin-bottom: 12px;
+}
+
+.details-btn {
+  margin-top: auto;
+  padding: 8px 14px;
+  background-color: #007bff;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.page-btn {
+  padding: 8px 16px;
+  background-color: #333333;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.page-number {
+  font-size: 18px;
+  font-weight: bold;
 }

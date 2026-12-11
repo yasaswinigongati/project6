@@ -1,55 +1,67 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation, Redirect } from 'react-router-dom';
-import { API_KEY, BASE_URL } from '../config';
-import MovieCard from '../components/MovieCard';
-import Pagination from '../components/Pagination';
-import './MovieListPage.css';
+import React, {useState, useEffect} from 'react'
+import {useLocation, Redirect} from 'react-router-dom'
+import {API_KEY, BASE_URL} from '../config'
+import MovieCard from '../components/MovieCard'
+import Pagination from '../components/Pagination'
+import './MovieListPage.css'
 
 const SearchedMoviesPage = () => {
-  const { search } = useLocation();
-  const query = new URLSearchParams(search).get('query') || '';
+  const {search} = useLocation()
+  const query = new URLSearchParams(search).get('query') || ''
 
-  const [movies, setMovies] = useState([]);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    setPage(1);
-  }, [query]);
+  const [movies, setMovies] = useState([])
+  const [page, setPage] = useState(1)
+  const [totalPages, setTotalPages] = useState(1)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
-    if (!query.trim()) return;
+    setPage(1)
+  }, [query])
+
+  useEffect(() => {
+    if (!query.trim()) return
+
+    let isMounted = true
 
     const fetchSearchedMovies = async () => {
-      setLoading(true);
-      setError('');
+      setLoading(true)
+      setError('')
       try {
         const response = await fetch(
           `${BASE_URL}/search/movie?api_key=${API_KEY}&language=en-US&query=${encodeURIComponent(
-            query
-          )}&page=${page}`
-        );
+            query,
+          )}&page=${page}`,
+        )
         if (!response.ok) {
-          throw new Error('Failed to search movies.');
+          throw new Error('Failed to search movies.')
         }
-        const data = await response.json();
-        setMovies(data.results || []);
-        setTotalPages(data.total_pages || 1);
+        const data = await response.json()
+        if (isMounted) {
+          setMovies(data.results || [])
+          setTotalPages(data.total_pages || 1)
+        }
       } catch (err) {
-        setError(err.message);
+        if (isMounted) {
+          setError(err.message)
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false)
+        }
       }
-    };
+    }
 
-    fetchSearchedMovies();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [query, page]);
+    fetchSearchedMovies()
+    window.scrollTo({top: 0, behavior: 'smooth'})
+
+    return () => {
+      isMounted = false
+    }
+  }, [query, page])
 
   if (!query.trim()) {
-    return <Redirect to="/" />;
+    return <Redirect to="/" />
   }
 
   return (
@@ -60,13 +72,15 @@ const SearchedMoviesPage = () => {
       {error && <p className="status-message error">{error}</p>}
 
       {!loading && !error && movies.length === 0 && (
-        <p className="status-message">No movies found matching &ldquo;{query}&rdquo;.</p>
+        <p className="status-message">
+          No movies found matching &ldquo;{query}&rdquo;.
+        </p>
       )}
 
       {!loading && !error && movies.length > 0 && (
         <>
           <div className="movies-grid">
-            {movies.map((movie) => (
+            {movies.map(movie => (
               <MovieCard key={movie.id} movie={movie} />
             ))}
           </div>
@@ -74,12 +88,12 @@ const SearchedMoviesPage = () => {
           <Pagination
             currentPage={page}
             totalPages={totalPages}
-            onPageChange={(newPage) => setPage(newPage)}
+            onPageChange={newPage => setPage(newPage)}
           />
         </>
       )}
     </main>
-  );
-};
+  )
+}
 
-export default SearchedMoviesPage;
+export default SearchedMoviesPage

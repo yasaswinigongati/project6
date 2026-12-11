@@ -1,32 +1,49 @@
 import React from 'react'
 import './Pagination.css'
 
-const Pagination = ({currentPage, totalPages, onPageChange}) => {
-  if (totalPages <= 1) return null
+const Pagination = ({
+  currentPage,
+  totalPages,
+  onPageChange,
+  onPrevPage,
+  onNextPage,
+}) => {
+  const handlePrev = () => {
+    if (currentPage <= 1) return
 
-  // TMDB caps pagination at 500 pages
-  const maxPages = Math.min(totalPages, 500)
+    if (typeof onPrevPage === 'function') {
+      onPrevPage(currentPage - 1)
+    } else if (typeof onPageChange === 'function') {
+      onPageChange(currentPage - 1)
+    }
+  }
+
+  const handleNext = () => {
+    if (totalPages && currentPage >= totalPages) return
+
+    if (typeof onNextPage === 'function') {
+      onNextPage(currentPage + 1)
+    } else if (typeof onPageChange === 'function') {
+      onPageChange(currentPage + 1)
+    }
+  }
 
   return (
-    <div className="pagination">
+    <div className="pagination-container">
       <button
         type="button"
-        className="page-btn"
-        disabled={currentPage === 1}
-        onClick={() => onPageChange(currentPage - 1)}
+        className="pagination-btn"
+        onClick={handlePrev}
+        disabled={currentPage <= 1}
       >
-        Previous
+        Prev
       </button>
-
-      <span className="page-info">
-        Page <strong>{currentPage}</strong> of <strong>{maxPages}</strong>
-      </span>
-
+      <p className="pagination-page-number">{currentPage}</p>
       <button
         type="button"
-        className="page-btn"
-        disabled={currentPage >= maxPages}
-        onClick={() => onPageChange(currentPage + 1)}
+        className="pagination-btn"
+        onClick={handleNext}
+        disabled={Boolean(totalPages) && currentPage >= totalPages}
       >
         Next
       </button>

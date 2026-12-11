@@ -1,45 +1,56 @@
-import React, { useState, useEffect } from 'react';
-import { API_KEY, BASE_URL } from '../config';
-import MovieCard from '../components/MovieCard';
-import Pagination from '../components/Pagination';
-import './MovieListPage.css';
+import React, {useState, useEffect} from 'react'
+import {API_KEY, BASE_URL} from '../config'
+import MovieCard from '../components/MovieCard'
+import Pagination from '../components/Pagination'
+import './MovieListPage.css'
 
-const MovieListPage = ({ endpoint, title }) => {
-  const [movies, setMovies] = useState([]);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  // Reset to page 1 when switching routes (Popular / Top Rated / Upcoming)
-  useEffect(() => {
-    setPage(1);
-  }, [endpoint]);
+const MovieListPage = ({endpoint, title}) => {
+  const [movies, setMovies] = useState([])
+  const [page, setPage] = useState(1)
+  const [totalPages, setTotalPages] = useState(1)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
   useEffect(() => {
+    setPage(1)
+  }, [endpoint])
+
+  useEffect(() => {
+    let isMounted = true
+
     const fetchMovies = async () => {
-      setLoading(true);
-      setError('');
+      setLoading(true)
+      setError('')
       try {
         const response = await fetch(
-          `${BASE_URL}/movie/${endpoint}?api_key=${API_KEY}&language=en-US&page=${page}`
-        );
+          `${BASE_URL}/movie/${endpoint}?api_key=${API_KEY}&language=en-US&page=${page}`,
+        )
         if (!response.ok) {
-          throw new Error('Failed to fetch movies. Verify your TMDB API Key.');
+          throw new Error('Failed to fetch movies. Verify your TMDB API Key.')
         }
-        const data = await response.json();
-        setMovies(data.results || []);
-        setTotalPages(data.total_pages || 1);
+        const data = await response.json()
+        if (isMounted) {
+          setMovies(data.results || [])
+          setTotalPages(data.total_pages || 1)
+        }
       } catch (err) {
-        setError(err.message);
+        if (isMounted) {
+          setError(err.message)
+        }
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false)
+        }
       }
-    };
+    }
 
-    fetchMovies();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [endpoint, page]);
+    fetchMovies()
+    window.scrollTo({top: 0, behavior: 'smooth'})
+
+    return () => {
+      isMounted = false
+    }
+  }, [endpoint, page])
 
   return (
     <main className="page-container">
@@ -51,7 +62,7 @@ const MovieListPage = ({ endpoint, title }) => {
       {!loading && !error && (
         <>
           <div className="movies-grid">
-            {movies.map((movie) => (
+            {movies.map(movie => (
               <MovieCard key={movie.id} movie={movie} />
             ))}
           </div>
@@ -59,12 +70,12 @@ const MovieListPage = ({ endpoint, title }) => {
           <Pagination
             currentPage={page}
             totalPages={totalPages}
-            onPageChange={(newPage) => setPage(newPage)}
+            onPageChange={newPage => setPage(newPage)}
           />
         </>
       )}
     </main>
-  );
-};
+  )
+}
 
-export default MovieListPage;
+export default MovieListPage
